@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林铭 · Lucks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f6f4ef;
+      --hero-bg: #f0ede6;
+      --text: #1c1c1a;
+      --text-soft: #7a7a74;
+      --accent: #c94a3e;
+      --accent-bg: rgba(201, 74, 62, 0.07);
+      --card: #ffffff;
+      --border: #e6e2d9;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── layout wrapper ── */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* ── nav ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 0;
+      font-size: 15px;
+      color: var(--text-soft);
+    }
+    nav a {
+      color: inherit;
+      text-decoration: none;
+      margin-left: 28px;
+      transition: color .3s;
+    }
+    nav a:hover { color: var(--accent); }
+    nav .mark { font-weight: 600; color: var(--text); }
+
+    /* ══════════════════════════════════
+       HERO — 最重要的部分，你的名字和介绍
+       ══════════════════════════════════ */
+    .hero {
+      background: var(--hero-bg);
+      padding: 100px 0;
+      position: relative;
+    }
+    .hero-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 60px;
+    }
+
+    /* 左侧：红色竖条 + 名字 */
+    .hero-main {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      flex: 1;
+    }
+    .hero-bar {
+      width: 6px;
+      height: 160px;
+      background: var(--accent);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(64px, 9vw, 132px);
+      font-weight: 700;
+      line-height: .85;
+      letter-spacing: -0.03em;
+    }
+    .hero-name .last {
+      display: block;
+      font-weight: 400;
+      font-style: italic;
+      font-size: .45em;
+      color: var(--text-soft);
+      letter-spacing: 0.08em;
+      margin-top: 10px;
+    }
+    .hero-bio {
+      margin-top: 28px;
+      font-size: 17px;
+      color: var(--text-soft);
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    /* 右侧：装饰块 */
+    .hero-decor {
+      flex-shrink: 0;
+      width: 80px;
+      height: 160px;
+      background: var(--accent);
+      border-radius: 40px;
+      align-self: flex-end;
+      opacity: 0.7;
+    }
+
+    /* ── divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 80px 0 60px;
+      color: var(--text-soft);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    /* ── projects ── */
+    .section-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 48px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 100px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 40px 32px;
+      border: 1px solid var(--border);
+      transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:nth-child(2) { transform: translateY(40px); }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px -12px rgba(0,0,0,.08);
+    }
+    .card:nth-child(2):hover { transform: translateY(32px); }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+    .card:hover::before { opacity: 1; }
+    .card-number {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .card-status {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-soft);
+      border: 1px dashed var(--border);
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    /* ── social ── */
+    .social {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      padding: 48px 0 60px;
+      border-top: 1px solid var(--border);
+    }
+    .social a {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color .3s;
+      position: relative;
+    }
+    .social a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 100%; height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform .3s;
+      transform-origin: right;
+    }
+    .social a:hover { color: var(--accent); }
+    .social a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* ── footer ── */
+    footer {
+      text-align: center;
+      padding: 0 0 40px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 800px) {
+      .wrap { padding: 0 24px; }
+      .hero { padding: 60px 0; }
+      .hero-body { flex-direction: column; gap: 32px; }
+      .hero-bar { height: 100px; }
+      .hero-decor { width: 50px; height: 50px; border-radius: 50%; align-self: flex-start; }
+      .grid { grid-template-columns: 1fr; gap: 20px; }
+      .card:nth-child(2) { transform: none; }
+      .card:nth-child(2):hover { transform: translateY(-8px); }
+      nav { flex-wrap: wrap; gap: 8px; }
+      nav a { margin-left: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== 导航栏 ======== -->
+  <div class="wrap">
+    <nav>
+      <span class="mark">林铭</span>
+      <span class="links">
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </span>
+    </nav>
+  </div>
+
+  <!-- ======== 主角区域：你的名字和介绍 ======== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-body">
+        <!-- 左边：红色竖条 + 名字 -->
+        <div class="hero-main">
+          <div class="hero-bar"></div>
+          <div>
+            <h1 class="hero-name">
+              林铭
+              <span class="last">Lucks</span>
+            </h1>
+            <p class="hero-bio">
+              正在学习独立开发，探索 AI 产品经理的能力边界。
+              这里是我从零开始的旅程记录。
+            </p>
+          </div>
+        </div>
+        <!-- 右边：装饰块 -->
+        <div class="hero-decor"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 分割线 ======== -->
+  <div class="wrap">
+    <div class="divider" id="projects">
+      <span class="divider-dot"></span>
+      <span class="divider-line"></span>
+      <span>Projects</span>
+    </div>
+
+    <!-- ======== 项目展示 ======== -->
+    <h2 class="section-title">做过的项目</h2>
+    <div class="grid">
+      <!-- 卡片 1 -->
+      <article class="card">
+        <div class="card-number">001</div>
+        <h3>个人主页</h3>
+        <p>就是你现在看到的这个页面——第一个从零开始的项目。</p>
+        <span class="card-status">○ 进行中</span>
+      </article>
+      <!-- 卡片 2 -->
+      <article class="card">
+        <div class="card-number">002</div>
+        <h3>下一个项目</h3>
+        <p>还在构思中，会是一个有用且有趣的小工具。</p>
+        <span class="card-status">○ 规划中</span>
+      </article>
+      <!-- 卡片 3 -->
+      <article class="card">
+        <div class="card-number">003</div>
+        <h3>敬请期待</h3>
+        <p>这里将来会放上更多完成的项目。</p>
+        <span class="card-status">○ 即将到来</span>
+      </article>
+    </div>
+
+    <!-- ======== 社交链接 ======== -->
+    <div class="social" id="contact">
+      <a href="#">GitHub</a>
+      <a href="#">Twitter / X</a>
+      <a href="#">小红书</a>
+      <a href="#">Email</a>
+    </div>
+
+    <footer>© 2025 林铭 · 从零开始</footer>
+  </div>
+
+</body>
+</html>
